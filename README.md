@@ -29,7 +29,7 @@ You supply the games. OSAKA does not include or download any.
 
 **The shell.** The app is a desktop application built with Tauri. The window is a React and TypeScript interface, and everything that touches the machine (the library, game launching, firmware, controllers, saves) is Rust. The interface lives in `src/`, the Tauri backend in `src-tauri/`, and the code that reads and classifies game files in `crates/`.
 
-**The player.** Most cartridge and disc systems run through one native player of my own, built around libretro cores and kept in a separate repository. Each core is a separate open-source emulator, pinned to an exact revision with its checksum recorded, built from source, and shipped with its licence and source. The bigger systems (GameCube and Wii, PS2, PS3, Wii U, Dreamcast, 3DS and arcade, for example) each run their own native emulator as an isolated process, which OSAKA starts, watches and closes, rather than linking it in. Everything is bundled, so the built app needs no local server and no separate install.
+**The player.** Most cartridge and disc systems run through one native player of my own, built around libretro cores and kept in a separate repository. Each core is a separate open-source emulator, pinned to an exact revision with its checksum recorded, built from source, and shipped with its licence and source. The bigger systems (GameCube and Wii, PS2, PS3, Wii U, Dreamcast, 3DS and arcade, for example) each run their own native emulator as an isolated process, which OSAKA starts, watches and closes, rather than linking it in. Everything is bundled, so no separate install is needed.
 
 **Game detection and artwork.** A game's system is decided from its contents, with the file extension used only where a format has no reliable signature. Imports are checked for structure before they are accepted, and a changed file gets a new identity so it can never inherit another game's saves. Artwork comes from the files themselves: embedded banners and icons where the format has them, or a frame captured locally while the game runs on a disposable save. Nothing is uploaded, and games without artwork fall back to the console's own illustration.
 
@@ -39,7 +39,7 @@ You supply the games. OSAKA does not include or download any.
 
 **Platforms.** macOS on Apple Silicon is the platform it is built and tested on. Windows packaging exists in the project but has not been verified, so I don't count it as supported yet.
 
-**Tests and verification.** The interface has 137 automated tests, and the Rust code has 487. They cover game detection, import rules, firmware validation, controller profiles, saves and the launch path. Beyond those, the cores are exercised through the real player with original test programs, and the results are written down per system.
+**Tests and verification.** The interface has 137 automated tests, and the Rust code has more than 470. They cover game detection, import rules, firmware validation, controller profiles, saves and the launch path. Beyond those, the cores are exercised through the real player with original test programs, and the results are written down per system.
 
 ```mermaid
 flowchart TD
